@@ -1,0 +1,7 @@
+pygame-ce is a community edition of the pygame Python game library.
+
+Do not install python3-pygame and this package together: both provide
+the pygame namespace. This uses upstream's setuptools build with its
+pinned Cython version, without downloading dependencies during build.
+
+Only x86_64 has been tested.

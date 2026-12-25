@@ -1,0 +1,14 @@
+PRGNAM="hb-sunrise"
+VERSION="1.4.0"
+HOMEPAGE="https://github.com/HoneyBadgerUniverseLLC/HB_SunRise"
+DOWNLOAD="UNSUPPORTED"
+MD5SUM=""
+DOWNLOAD_x86_64="https://github.com/HoneyBadgerUniverseLLC/HB_SunRise/archive/v1.4.0/HB_SunRise-1.4.0.tar.gz \
+        https://github.com/HoneyBadgerUniverseLLC/HB_SunRise/releases/download/v1.4.0/hb-sunrise-1.4.0-go-vendor.tar.xz \
+        https://github.com/HoneyBadgerUniverseLLC/HB_SunRise/releases/download/v1.4.0/hb-sunrise-1.4.0-npm-cache.tar.xz"
+MD5SUM_x86_64="329ca9408d3d2af2ca786608c58be29c \
+        3b178cd440ab27b0528e65eadbb25890 \
+        66260d1ce66787c4c98e23bd0cadd990"
+REQUIRES="google-go-lang nodejs24-bin webkit2gtk"
+MAINTAINER="James Temple"
+EMAIL="james@honeybadgeruniverse.com"

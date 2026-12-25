@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+                    |-----handy-ruler------------------------------------------------------|
+python3-pygments-opt: python3-pygments-opt (Python syntax highlighting library)
+python3-pygments-opt:
+python3-pygments-opt: Pygments is a syntax highlighting library. This optional version
+python3-pygments-opt: is installed under /opt and does not replace Slackware libraries.
+python3-pygments-opt:
+python3-pygments-opt: Homepage: https://pygments.org
+python3-pygments-opt:
+python3-pygments-opt:
+python3-pygments-opt:
+python3-pygments-opt:
+python3-pygments-opt:

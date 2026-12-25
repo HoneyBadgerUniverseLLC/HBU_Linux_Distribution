@@ -1,0 +1,9 @@
+HB SunRise extracts records from Microsoft Money files and backups.
+It includes the hb-sunrise command-line tool and hb-sunrise-gui desktop
+application. Processing is local and the source file is not modified.
+This SlackBuild uses vendored Go modules and a locked offline npm cache.
+
+The WebKitGTK dependency can require substantial RAM and swap to
+build. See the webkit2gtk README and SlackBuilds.org FAQ.
+
+Only x86_64 has been tested.

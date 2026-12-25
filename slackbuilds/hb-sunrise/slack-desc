@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+          |-----handy-ruler------------------------------------------------------|
+hb-sunrise: hb-sunrise (Microsoft Money data recovery)
+hb-sunrise:
+hb-sunrise: HB SunRise extracts account and transaction records from Microsoft
+hb-sunrise: Money files and backups into several export formats. The package
+hb-sunrise: includes graphical and command-line applications. Processing is
+hb-sunrise: local and source files are left unchanged.
+hb-sunrise:
+hb-sunrise: Homepage: https://github.com/HoneyBadgerUniverseLLC/HB_SunRise
+hb-sunrise:
+hb-sunrise:
+hb-sunrise:

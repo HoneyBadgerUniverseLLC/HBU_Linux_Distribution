@@ -1,0 +1,74 @@
+#!/bin/bash
+
+# Slackware build script for hb-sunrise
+# Copyright 2026 James Temple, Des Moines, Iowa, USA
+# SPDX-License-Identifier: MIT
+
+cd "$(dirname "$0")" ; CWD=$(pwd)
+PRGNAM=hb-sunrise
+VERSION=${VERSION:-1.4.0}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+ARCH=${ARCH:-$(uname -m)}
+case "$ARCH" in
+  x86_64) ;;
+  *) echo "Only x86_64 has been tested." >&2; exit 1 ;;
+esac
+
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+set -e
+
+rm -rf "$PKG"
+mkdir -p "$TMP" "$PKG" "$OUTPUT"
+cd "$TMP"
+rm -rf "HB_SunRise-$VERSION"
+tar xf "$CWD/HB_SunRise-$VERSION.tar.gz" --no-same-owner
+cd "HB_SunRise-$VERSION"
+tar xf "$CWD/$PRGNAM-$VERSION-go-vendor.tar.xz" --no-same-owner
+tar xf "$CWD/$PRGNAM-$VERSION-npm-cache.tar.xz" --no-same-owner
+find . ! -type l -a \
+  \( \( -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+     \( ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
+
+[ ! -r /etc/profile.d/go.sh ] || . /etc/profile.d/go.sh
+export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOFLAGS=-mod=vendor
+export GOCACHE="$PWD/.go-cache" GOMODCACHE="$PWD/.go-mod-cache"
+export npm_config_cache="$PWD/npm-cache"
+export npm_config_offline=true npm_config_audit=false npm_config_fund=false
+
+mkdir -p "$PKG/usr/bin"
+CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=$VERSION" \
+  -o "$PKG/usr/bin/hb-sunrise" ./cmd/hb-sunrise
+(
+  cd desktop/frontend
+  npm ci --offline --no-audit --no-fund
+  npm run build
+)
+(
+  cd desktop
+  CGO_ENABLED=1 go build -trimpath -tags desktop,production -ldflags "-s -w" \
+    -o "$PKG/usr/bin/hb-sunrise-gui" .
+)
+
+mkdir -p "$PKG/usr/share/applications"
+install -m644 "$CWD/hb-sunrise.desktop" "$PKG/usr/share/applications/"
+
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p "$PKGDOC" "$PKG/install"
+cp -a LICENSE NOTICE-HB.md README.md "$PKGDOC/"
+cat "$CWD/$PRGNAM.SlackBuild" > "$PKGDOC/$PRGNAM.SlackBuild"
+cat "$CWD/slack-desc" > "$PKG/install/slack-desc"
+cat "$CWD/doinst.sh" > "$PKG/install/doinst.sh"
+
+cd "$PKG"
+/sbin/makepkg -l y -c n "$OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"

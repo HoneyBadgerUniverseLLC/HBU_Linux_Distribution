@@ -1,0 +1,71 @@
+#!/bin/bash
+
+# Slackware build script for python3-pygame-ce
+# Copyright 2026 James Temple, Des Moines, Iowa, USA
+# SPDX-License-Identifier: MIT
+
+cd "$(dirname "$0")" ; CWD=$(pwd)
+PRGNAM=python3-pygame-ce
+VERSION=${VERSION:-2.5.5}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+if [ -z "$ARCH" ]; then
+  case "$(uname -m)" in
+    i?86) ARCH=i586 ;;
+    arm*) ARCH=arm ;;
+    *) ARCH=$(uname -m) ;;
+  esac
+fi
+
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+set -e
+
+rm -rf "$PKG"
+mkdir -p "$TMP" "$PKG" "$OUTPUT"
+cd "$TMP"
+rm -rf "pygame_ce-$VERSION"
+tar xf "$CWD/pygame_ce-$VERSION.tar.gz" --no-same-owner
+cd "pygame_ce-$VERSION"
+find . ! -type l -a \
+  \( \( -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+     \( ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
+
+PYVER=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+export PYTHONPATH=/opt/python$PYVER/site-packages
+# Use the upstream legacy setuptools path and exact upstream Cython pin.
+CYTHONVER=3.0.11
+rm -rf "$TMP/cython-$CYTHONVER"
+tar xf "$CWD/cython-$CYTHONVER.tar.gz" -C "$TMP" --no-same-owner
+export PYTHONPATH="$TMP/cython-$CYTHONVER:$PYTHONPATH"
+export PORTMIDI_INC_PORTTIME=1
+# Modern setuptools removed the module-level distutils.ccompiler.spawn.
+# Delegate to the original compiler method saved by pygame-ce itself.
+grep -Fq 'distutils.ccompiler.spawn(cmd, dry_run=self.dry_run, **kwargs)' setup.py
+sed -i 's/distutils[.]ccompiler[.]spawn(cmd, dry_run=self[.]dry_run, \*\*kwargs)/self.__spawn(cmd, **kwargs)/' setup.py
+grep -Fq 'self.__spawn(cmd, **kwargs)' setup.py
+python3 setup.py -auto cython bdist_wheel
+python3 -m installer -d "$PKG" dist/*.whl
+find "$PKG" -type f -name '*.so' -exec strip --strip-unneeded {} +
+
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p "$PKGDOC" "$PKG/install"
+cp -a README.rst docs/licenses "$PKGDOC/"
+find . -maxdepth 1 -iname "*license*" -type f -exec cp -a {} "$PKGDOC/" \;
+cat "$CWD/$PRGNAM.SlackBuild" > "$PKGDOC/$PRGNAM.SlackBuild"
+# Documentation must not retain executable bits from upstream archives.
+find "$PKGDOC" -type d -exec chmod 755 {} +
+find "$PKGDOC" -type f -exec chmod 644 {} +
+cat "$CWD/slack-desc" > "$PKG/install/slack-desc"
+
+cd "$PKG"
+/sbin/makepkg -l y -c n "$OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"

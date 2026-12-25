@@ -1,0 +1,62 @@
+#!/bin/bash
+
+# Slackware build script for python3-pygments-opt
+# Copyright 2026 James Temple, Des Moines, Iowa, USA
+# SPDX-License-Identifier: MIT
+
+cd "$(dirname "$0")" ; CWD=$(pwd)
+PRGNAM=python3-pygments-opt
+VERSION=${VERSION:-2.19.2}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+if [ -z "$ARCH" ]; then
+  case "$(uname -m)" in
+    i?86) ARCH=i586 ;;
+    arm*) ARCH=arm ;;
+    *) ARCH=$(uname -m) ;;
+  esac
+fi
+
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+set -e
+
+rm -rf "$PKG"
+mkdir -p "$TMP" "$PKG" "$OUTPUT"
+cd "$TMP"
+rm -rf "pygments-$VERSION"
+tar xf "$CWD/pygments-$VERSION.tar.gz" --no-same-owner
+cd "pygments-$VERSION"
+find . ! -type l -a \
+  \( \( -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+     \( ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
+
+PYVER=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+export PYTHONPATH=/opt/python$PYVER/site-packages
+python3 -m build --wheel --no-isolation
+python3 -m installer -d "$PKG" dist/*.whl
+
+# Keep Slackware's python-pygments and pygmentize intact.
+test "$PKG" != /
+mkdir -p "$PKG/opt/python$PYVER/bin"
+mv "$PKG"/usr/lib*/python"$PYVER"/site-packages "$PKG/opt/python$PYVER/"
+mv "$PKG/usr/bin/pygmentize" "$PKG/opt/python$PYVER/bin/"
+rmdir "$PKG/usr/bin" "$PKG"/usr/lib*/python"$PYVER" "$PKG"/usr/lib*
+
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p "$PKGDOC" "$PKG/install"
+cp -a LICENSE README.rst CHANGES "$PKGDOC/"
+cat "$CWD/$PRGNAM.SlackBuild" > "$PKGDOC/$PRGNAM.SlackBuild"
+cat "$CWD/slack-desc" > "$PKG/install/slack-desc"
+
+cd "$PKG"
+/sbin/makepkg -l y -c n "$OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"

@@ -1,0 +1,12 @@
+PRGNAM="python3-pygame-ce"
+VERSION="2.5.5"
+HOMEPAGE="https://pyga.me"
+DOWNLOAD="https://files.pythonhosted.org/packages/source/p/pygame_ce/pygame_ce-2.5.5.tar.gz \
+          https://files.pythonhosted.org/packages/source/c/cython/cython-3.0.11.tar.gz"
+MD5SUM="ffc7934c5aad8fb8fc5997084985592e \
+        388b85b7c23f501320d19d991b169f5d"
+DOWNLOAD_x86_64=""
+MD5SUM_x86_64=""
+REQUIRES="python3-setuptools-opt python3-wheel python3-installer portmidi"
+MAINTAINER="James Temple"
+EMAIL="james@honeybadgeruniverse.com"

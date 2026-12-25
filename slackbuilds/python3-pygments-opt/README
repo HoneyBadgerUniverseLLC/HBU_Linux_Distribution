@@ -1,0 +1,8 @@
+Pygments provides syntax highlighting for many programming languages.
+This optional version is installed in /opt/python3.9/site-packages
+to preserve the Slackware 15.0 system Pygments package.
+
+Applications can opt in by setting PYTHONPATH to the directory
+above; no global Python search path is changed.
+
+Only x86_64 has been tested.

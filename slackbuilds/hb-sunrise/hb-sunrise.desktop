@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=HB SunRise
+Comment=Recover Microsoft Money records
+Exec=hb-sunrise-gui
+Icon=accessories-calculator
+Terminal=false
+Categories=Office;Finance;
