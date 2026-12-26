@@ -1,5 +1,7 @@
 # Linux distribution
 
+[Project Wiki](https://github.com/HoneyBadgerUniverseLLC/HBU_Linux_Distribution/wiki)
+
 Honey Badger Universe LLC · Public packaging directory
 
 Free, open-source Linux editions. Product repositories remain authoritative; this repository coordinates packaging and public distribution.
