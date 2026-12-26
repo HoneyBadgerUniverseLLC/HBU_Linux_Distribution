@@ -1,5 +1,9 @@
 # Linux distribution
 
+<!-- hbu-portfolio-badges -->
+[![License](https://img.shields.io/github/license/HoneyBadgerUniverseLLC/HBU_Linux_Distribution)](https://github.com/HoneyBadgerUniverseLLC/HBU_Linux_Distribution/blob/main/LICENSE)
+<!-- /hbu-portfolio-badges -->
+
 [Project Wiki](https://github.com/HoneyBadgerUniverseLLC/HBU_Linux_Distribution/wiki)
 
 Honey Badger Universe LLC · Public packaging directory
